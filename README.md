@@ -1,6 +1,6 @@
 # FTLC: slow copies of structs holding several `__m256`
 
-When a struct of three `__m256` is passed and returned by value through small inline functions, FTLC 0.4.22 copies it between stack slots 8 bytes at a time. The result is correct, but this loop runs about 14 times slower than with GCC.
+When a struct of three `__m256` is passed and returned by value through small inline functions, FTLC 0.4.22 copies it between stack slots 8 bytes at a time. The result is correct, but this loop runs about 13 to 15 times slower than with GCC.
 
 [`vector-struct-copies.c`](vector-struct-copies.c) is self-contained and needs a CPU with AVX2.
 
@@ -17,8 +17,8 @@ gcc -O2 -mavx2 vector-struct-copies.c -o gcc.exe
 
 | Compiler | Time per point | Printed value |
 | --- | --- | --- |
-| FTLC 0.4.22 | 80 to 84 ns | -1.91507 |
-| GCC 15.2.0 | 5.7 to 5.9 ns | -1.91507 |
+| FTLC 0.4.22 | 68 to 84 ns | -1.91507 |
+| GCC 15.2.0 | 5.2 to 5.9 ns | -1.91507 |
 
 Expected: a time close to GCC's. The time varies between runs and machines.
 
